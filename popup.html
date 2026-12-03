@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tab Controller for YouTube</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <svg class="logo" viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28"/><rect x="38" y="14" width="76" height="66" rx="12" fill-opacity=".35"/><rect x="26" y="26" width="76" height="66" rx="12" fill-opacity=".6"/><rect x="14" y="38" width="76" height="76" rx="12"/><path d="M40 56v40l34-20z"/></svg>
+    <span>Tab Controller</span>
+    <button class="btn-info" type="button" data-i18n-aria="help">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+      <span class="tooltip" role="tooltip" data-i18n-html="helpTip"></span>
+    </button>
+    <button class="btn-mode btn-head-save" id="saveBtn" type="button" hidden></button>
+    <button class="btn-mode btn-head-list" id="listBtn" type="button" hidden></button>
+    <button class="btn-mode btn-head-pip" id="pipBtn" type="button" hidden></button>
+    <button class="btn-mode" id="modeBtn" type="button"></button>
+    <button class="btn-mode btn-head-set" id="setBtn" type="button"></button>
+  </div>
+  <div id="root"><div class="loading" data-i18n="loading"></div></div>
+  <div class="playlist" id="playlist" role="region" data-i18n-aria="playlist" hidden>
+    <div class="pl-head">
+      <div class="pl-tabs" role="tablist">
+        <button class="pl-tab pl-title" type="button" role="tab" data-pane="now"></button>
+        <button class="pl-tab" type="button" role="tab" data-pane="mine" data-i18n="myPlaylists"></button>
+      </div>
+      <div class="pl-count"></div>
+      <button class="btn pl-close" type="button"></button>
+    </div>
+    <div class="pl-items"></div>
+    <div class="pl-items pl-mine" hidden></div>
+  </div>
+  <div class="sheet settings" id="settings" role="dialog" data-i18n-aria="settings" hidden>
+    <div class="set-items pl-items">
+      <div class="set-group" data-i18n="groupPlayback"></div>
+      <button class="set-row set-solo" type="button" role="switch">
+        <span class="set-meta">
+          <span class="set-name" data-i18n="soloName"></span>
+          <span class="set-sub" data-i18n="soloSub"></span>
+        </span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <div class="set-group" data-i18n="groupAppearance"></div>
+      <div class="set-seg set-appearance" role="radiogroup" data-i18n-aria="appearanceLabel"></div>
+      <div class="set-group" data-i18n="groupTheme"></div>
+      <div class="set-themes" role="radiogroup" data-i18n-aria="groupTheme"></div>
+      <div class="set-group"><span data-i18n="groupShortcuts"></span>
+        <button class="btn-info is-left" type="button" data-i18n-aria="shortcutHelp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          <span class="tooltip" role="tooltip" data-i18n-html="shortcutTip"></span>
+        </button>
+        <button class="btn-extra set-edit" type="button"><span data-i18n="editShortcuts"></span></button>
+      </div>
+      <div class="set-keys"></div>
+      <button class="btn-extra" id="privacyBtn" type="button" data-i18n="privacyNotice"></button>
+    </div>
+  </div>
+  <div class="ctx" id="ctx" role="menu" hidden></div>
+  <div class="toast" id="toast" role="status" hidden><span class="toast-text"></span><button class="toast-act" type="button" hidden></button></div>
+  <div class="zoom" id="zoom" role="dialog" data-i18n-aria="zoomImage" hidden>
+    <button class="zoom-img" type="button" data-i18n-title="zoomCloseTitle" data-i18n-aria="zoomClose"><img alt=""></button>
+    <div class="zoom-bar">
+      <div class="zoom-strip"></div>
+    </div>
+  </div>
+  <script src="i18n.js"></script>
+  <script src="themes.js"></script>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+  <script src="zoom.js"></script>
+  <script src="playlist.js"></script>
+  <script src="links.js"></script>
+  <script src="settings.js"></script>
+  <script src="boot.js"></script>
+</body>
+</html>

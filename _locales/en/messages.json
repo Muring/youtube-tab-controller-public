@@ -1,0 +1,380 @@
+{
+  "extName": {
+    "message": "Tab Controller for YouTube"
+  },
+  "extDesc": {
+    "message": "Control playback, volume, playlists and PiP across open YouTube tabs."
+  },
+  "cmdOpen": {
+    "message": "Open controller"
+  },
+  "cmdTogglePlay": {
+    "message": "Play/pause"
+  },
+  "cmdNext": {
+    "message": "Next video"
+  },
+  "cmdPrev": {
+    "message": "Previous video"
+  },
+  "cmdSeekForward": {
+    "message": "Forward 10 seconds"
+  },
+  "cmdSeekBack": {
+    "message": "Back 10 seconds"
+  },
+  "cmdRepeat": {
+    "message": "Cycle repeat"
+  },
+  "cmdShuffle": {
+    "message": "Toggle shuffle"
+  },
+  "cmdPip": {
+    "message": "Open/close picture-in-picture"
+  },
+  "cmdMode": {
+    "message": "Switch large/compact view"
+  },
+  "cmdGoToTab": {
+    "message": "Go to the playing tab"
+  },
+  "loading": {
+    "message": "Loading..."
+  },
+  "loadingList": {
+    "message": "Loading..."
+  },
+  "failed": {
+    "message": "Failed"
+  },
+  "playing": {
+    "message": "Playing"
+  },
+  "statusPaused": {
+    "message": "Paused"
+  },
+  "actionPlay": {
+    "message": "Play"
+  },
+  "actionPause": {
+    "message": "Pause"
+  },
+  "goToTab": {
+    "message": "Go to tab"
+  },
+  "closeTab": {
+    "message": "Close tab"
+  },
+  "playlist": {
+    "message": "Playlist"
+  },
+  "myPlaylists": {
+    "message": "My playlists"
+  },
+  "myPlaylistTag": {
+    "message": "My playlist"
+  },
+  "songCount": {
+    "message": "$1 videos"
+  },
+  "playlistCount": {
+    "message": "$1 playlists"
+  },
+  "help": {
+    "message": "Help"
+  },
+  "helpTip": {
+    "message": "Click a title to go to its tab\nA tab you haven't opened yet is shown briefly when you press play, then you're brought back"
+  },
+  "listClose": {
+    "message": "Close playlist"
+  },
+  "listOpen": {
+    "message": "Playlist · My playlists"
+  },
+  "pipClose": {
+    "message": "Close picture-in-picture"
+  },
+  "pipOpen": {
+    "message": "Picture-in-picture"
+  },
+  "pipFailed": {
+    "message": "Couldn't open picture-in-picture"
+  },
+  "toCompact": {
+    "message": "Switch to compact view"
+  },
+  "toLarge": {
+    "message": "Switch to large view"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "settingsClose": {
+    "message": "Close settings"
+  },
+  "noTabs": {
+    "message": "No YouTube video tabs.\nOpen a video page and click again!"
+  },
+  "noOtherTabs": {
+    "message": "No other YouTube tabs"
+  },
+  "unloadedTab": {
+    "message": "Tab not loaded"
+  },
+  "needOpen": {
+    "message": "Open the tab to play"
+  },
+  "notOpened": {
+    "message": "Not opened"
+  },
+  "playInTab": {
+    "message": "Go to the tab to play"
+  },
+  "channelTitle": {
+    "message": "Open $1 on YouTube"
+  },
+  "goToTabTitle": {
+    "message": "Click to go to the tab"
+  },
+  "repeatOff": {
+    "message": "Repeat off"
+  },
+  "repeatAll": {
+    "message": "Repeat all"
+  },
+  "repeatOne": {
+    "message": "Repeat one"
+  },
+  "shuffleOnlyPlaylist": {
+    "message": "Shuffle works only in playlists"
+  },
+  "shuffleOn": {
+    "message": "Shuffle on"
+  },
+  "shuffleOff": {
+    "message": "Shuffle off"
+  },
+  "mute": {
+    "message": "Mute"
+  },
+  "unmute": {
+    "message": "Unmute"
+  },
+  "volume": {
+    "message": "Volume"
+  },
+  "prevVideo": {
+    "message": "Previous video"
+  },
+  "nextVideo": {
+    "message": "Next video"
+  },
+  "back10": {
+    "message": "-10s"
+  },
+  "forward10": {
+    "message": "+10s"
+  },
+  "closeConfirm": {
+    "message": "Click again to close the tab"
+  },
+  "zoomHint": {
+    "message": "Click to enlarge the image"
+  },
+  "zoomImage": {
+    "message": "Image preview"
+  },
+  "zoomCloseTitle": {
+    "message": "Click to close"
+  },
+  "zoomClose": {
+    "message": "Close preview"
+  },
+  "thumbnail": {
+    "message": "Thumbnail"
+  },
+  "thumbnailDesc": {
+    "message": "The video's thumbnail"
+  },
+  "autoFrame": {
+    "message": "Auto frame $1"
+  },
+  "autoFrameDesc": {
+    "message": "A frame YouTube picked from the video"
+  },
+  "reloadTab": {
+    "message": "Reload the tab"
+  },
+  "nowPlaylist": {
+    "message": "Current playlist"
+  },
+  "notInPlaylist": {
+    "message": "This video isn't playing from a playlist"
+  },
+  "playlistNotFound": {
+    "message": "Couldn't find the playlist"
+  },
+  "reloadAndReopen": {
+    "message": "Reload the tab and open this again"
+  },
+  "trackList": {
+    "message": "Track list"
+  },
+  "backToMine": {
+    "message": "Back to my playlists"
+  },
+  "closeList": {
+    "message": "Close list"
+  },
+  "channel": {
+    "message": "Channel"
+  },
+  "channelEmpty": {
+    "message": "This channel has no videos"
+  },
+  "playlistEmpty": {
+    "message": "This playlist is empty"
+  },
+  "listNotReady": {
+    "message": "The tab isn't ready yet. Try again in a moment"
+  },
+  "listLogin": {
+    "message": "Sign in to YouTube in that tab to see this"
+  },
+  "listFailed": {
+    "message": "Couldn't load the list"
+  },
+  "noPlaylistsYet": {
+    "message": "You haven't created any playlists yet"
+  },
+  "creating": {
+    "message": "Creating..."
+  },
+  "adding": {
+    "message": "Adding..."
+  },
+  "removing": {
+    "message": "Removing..."
+  },
+  "needLogin": {
+    "message": "Sign-in required"
+  },
+  "failedRetry": {
+    "message": "Failed. Click to try again"
+  },
+  "removeLoginOnly": {
+    "message": "Only works in a signed-in tab"
+  },
+  "removeFailed": {
+    "message": "Couldn't remove it. Try again"
+  },
+  "removed": {
+    "message": "Removed from the playlist"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "undoing": {
+    "message": "Undoing..."
+  },
+  "undoFailed": {
+    "message": "Couldn't undo"
+  },
+  "undone": {
+    "message": "Restored (added to the end of the playlist)"
+  },
+  "resume": {
+    "message": "Resume"
+  },
+  "playThis": {
+    "message": "Play this"
+  },
+  "groupPlayback": {
+    "message": "Playback"
+  },
+  "soloName": {
+    "message": "Play one tab at a time"
+  },
+  "soloSub": {
+    "message": "Pauses other tabs when a new one starts playing"
+  },
+  "groupAppearance": {
+    "message": "Appearance"
+  },
+  "appearanceLabel": {
+    "message": "Light or dark"
+  },
+  "appearanceDark": {
+    "message": "Dark"
+  },
+  "appearanceLight": {
+    "message": "Light"
+  },
+  "appearanceSystem": {
+    "message": "System"
+  },
+  "groupTheme": {
+    "message": "Theme color"
+  },
+  "themeOrange": {
+    "message": "Orange"
+  },
+  "themeGreen": {
+    "message": "Green"
+  },
+  "themeBlue": {
+    "message": "Blue"
+  },
+  "themePurple": {
+    "message": "Purple"
+  },
+  "themePink": {
+    "message": "Pink"
+  },
+  "themeTeal": {
+    "message": "Teal"
+  },
+  "groupShortcuts": {
+    "message": "Shortcuts"
+  },
+  "shortcutHelp": {
+    "message": "Shortcut help"
+  },
+  "shortcutTip": {
+    "message": "'Edit shortcuts' opens Chrome's keyboard shortcut settings\nSet the scope to 'Global' to use a shortcut while Chrome is in the background\nOnly 4 keys have defaults; assign the rest yourself"
+  },
+  "editShortcuts": {
+    "message": "Edit shortcuts"
+  },
+  "notSet": {
+    "message": "Not set"
+  },
+  "badgeAll": {
+    "message": "All"
+  },
+  "badgeOne": {
+    "message": "One"
+  },
+  "badgeOff": {
+    "message": "Off"
+  },
+  "badgeShuffle": {
+    "message": "Shuf"
+  },
+  "badgeNA": {
+    "message": "N/A"
+  },
+  "saveOnYouTube": {
+    "message": "Save on YouTube"
+  },
+  "myPlaylistsExternal": {
+    "message": "Open my playlists on YouTube"
+  },
+  "myPlaylistsHint": {
+    "message": "View and edit your playlists on YouTube."
+  },
+  "privacyNotice": {
+    "message": "Privacy notice"
+  }
+}

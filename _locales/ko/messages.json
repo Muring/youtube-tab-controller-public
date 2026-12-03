@@ -1,0 +1,380 @@
+{
+  "extName": {
+    "message": "Tab Controller for YouTube"
+  },
+  "extDesc": {
+    "message": "열린 YouTube 탭의 재생·음량·재생목록·PiP를 한곳에서 제어합니다."
+  },
+  "cmdOpen": {
+    "message": "컨트롤러 창 열기"
+  },
+  "cmdTogglePlay": {
+    "message": "재생/일시정지"
+  },
+  "cmdNext": {
+    "message": "다음 영상"
+  },
+  "cmdPrev": {
+    "message": "이전 영상"
+  },
+  "cmdSeekForward": {
+    "message": "10초 앞으로"
+  },
+  "cmdSeekBack": {
+    "message": "10초 뒤로"
+  },
+  "cmdRepeat": {
+    "message": "반복 전환"
+  },
+  "cmdShuffle": {
+    "message": "랜덤 켜기/끄기"
+  },
+  "cmdPip": {
+    "message": "PiP 열기/닫기"
+  },
+  "cmdMode": {
+    "message": "큰 화면/컴팩트 전환"
+  },
+  "cmdGoToTab": {
+    "message": "재생 중인 탭으로 이동"
+  },
+  "loading": {
+    "message": "로딩 중..."
+  },
+  "loadingList": {
+    "message": "불러오는 중..."
+  },
+  "failed": {
+    "message": "실패"
+  },
+  "playing": {
+    "message": "재생 중"
+  },
+  "statusPaused": {
+    "message": "일시정지"
+  },
+  "actionPlay": {
+    "message": "재생"
+  },
+  "actionPause": {
+    "message": "일시정지"
+  },
+  "goToTab": {
+    "message": "탭으로 이동"
+  },
+  "closeTab": {
+    "message": "탭 닫기"
+  },
+  "playlist": {
+    "message": "재생목록"
+  },
+  "myPlaylists": {
+    "message": "내 재생목록"
+  },
+  "myPlaylistTag": {
+    "message": "내 재생목록"
+  },
+  "songCount": {
+    "message": "$1곡"
+  },
+  "playlistCount": {
+    "message": "$1개"
+  },
+  "help": {
+    "message": "도움말"
+  },
+  "helpTip": {
+    "message": "제목을 누르면 해당 탭으로 이동해요\n아직 열어 보지 않은 탭은 재생을 누르면 잠깐 보였다가 돌아와요"
+  },
+  "listClose": {
+    "message": "재생목록 닫기"
+  },
+  "listOpen": {
+    "message": "재생목록 · 내 재생목록"
+  },
+  "pipClose": {
+    "message": "PiP 닫기"
+  },
+  "pipOpen": {
+    "message": "PiP(작은 창)로 보기"
+  },
+  "pipFailed": {
+    "message": "PiP를 열지 못했어요"
+  },
+  "toCompact": {
+    "message": "컴팩트 모드로 전환"
+  },
+  "toLarge": {
+    "message": "큰 화면으로 전환"
+  },
+  "settings": {
+    "message": "설정"
+  },
+  "settingsClose": {
+    "message": "설정 닫기"
+  },
+  "noTabs": {
+    "message": "유튜브 영상 탭이 없어요.\n영상 페이지를 열고 다시 클릭해보세요!"
+  },
+  "noOtherTabs": {
+    "message": "다른 유튜브 탭이 없어요"
+  },
+  "unloadedTab": {
+    "message": "로딩 전 탭"
+  },
+  "needOpen": {
+    "message": "탭을 열어야 재생돼요"
+  },
+  "notOpened": {
+    "message": "열기 전"
+  },
+  "playInTab": {
+    "message": "탭으로 이동해서 재생"
+  },
+  "channelTitle": {
+    "message": "YouTube에서 $1 채널 열기"
+  },
+  "goToTabTitle": {
+    "message": "누르면 해당 탭으로 이동"
+  },
+  "repeatOff": {
+    "message": "반복 꺼짐"
+  },
+  "repeatAll": {
+    "message": "전체 반복"
+  },
+  "repeatOne": {
+    "message": "한 곡 반복"
+  },
+  "shuffleOnlyPlaylist": {
+    "message": "랜덤은 재생목록에서만 쓸 수 있어요"
+  },
+  "shuffleOn": {
+    "message": "랜덤 켜짐"
+  },
+  "shuffleOff": {
+    "message": "랜덤 꺼짐"
+  },
+  "mute": {
+    "message": "음소거"
+  },
+  "unmute": {
+    "message": "음소거 해제"
+  },
+  "volume": {
+    "message": "음량"
+  },
+  "prevVideo": {
+    "message": "이전 영상"
+  },
+  "nextVideo": {
+    "message": "다음 영상"
+  },
+  "back10": {
+    "message": "-10초"
+  },
+  "forward10": {
+    "message": "+10초"
+  },
+  "closeConfirm": {
+    "message": "한 번 더 누르면 탭을 닫아요"
+  },
+  "zoomHint": {
+    "message": "클릭해서 이미지 확대"
+  },
+  "zoomImage": {
+    "message": "이미지 확대"
+  },
+  "zoomCloseTitle": {
+    "message": "클릭하면 닫기"
+  },
+  "zoomClose": {
+    "message": "확대 닫기"
+  },
+  "thumbnail": {
+    "message": "썸네일"
+  },
+  "thumbnailDesc": {
+    "message": "영상의 대표 이미지"
+  },
+  "autoFrame": {
+    "message": "자동 장면 $1"
+  },
+  "autoFrameDesc": {
+    "message": "YouTube가 영상에서 자동으로 고른 장면"
+  },
+  "reloadTab": {
+    "message": "탭 새로고침"
+  },
+  "nowPlaylist": {
+    "message": "지금 재생목록"
+  },
+  "notInPlaylist": {
+    "message": "재생목록으로 재생 중인 영상이 아니에요"
+  },
+  "playlistNotFound": {
+    "message": "재생목록을 찾지 못했어요"
+  },
+  "reloadAndReopen": {
+    "message": "탭을 새로고침한 뒤 다시 열어주세요"
+  },
+  "trackList": {
+    "message": "곡 목록"
+  },
+  "backToMine": {
+    "message": "내 재생목록으로 돌아가기"
+  },
+  "closeList": {
+    "message": "목록 닫기"
+  },
+  "channel": {
+    "message": "채널"
+  },
+  "channelEmpty": {
+    "message": "이 채널에는 동영상이 없어요"
+  },
+  "playlistEmpty": {
+    "message": "재생목록에 곡이 없어요"
+  },
+  "listNotReady": {
+    "message": "탭이 아직 준비되지 않았어요. 잠시 뒤 다시 눌러주세요"
+  },
+  "listLogin": {
+    "message": "유튜브에 로그인한 탭에서만 볼 수 있어요"
+  },
+  "listFailed": {
+    "message": "목록을 불러오지 못했어요"
+  },
+  "noPlaylistsYet": {
+    "message": "아직 만든 재생목록이 없어요"
+  },
+  "creating": {
+    "message": "만드는 중..."
+  },
+  "adding": {
+    "message": "추가하는 중..."
+  },
+  "removing": {
+    "message": "빼는 중..."
+  },
+  "needLogin": {
+    "message": "로그인이 필요해요"
+  },
+  "failedRetry": {
+    "message": "실패했어요. 다시 눌러주세요"
+  },
+  "removeLoginOnly": {
+    "message": "로그인한 탭에서만 뺄 수 있어요"
+  },
+  "removeFailed": {
+    "message": "빼지 못했어요. 다시 해주세요"
+  },
+  "removed": {
+    "message": "재생목록에서 뺐어요"
+  },
+  "undo": {
+    "message": "되돌리기"
+  },
+  "undoing": {
+    "message": "되돌리는 중..."
+  },
+  "undoFailed": {
+    "message": "되돌리지 못했어요"
+  },
+  "undone": {
+    "message": "되돌렸어요 (재생목록 맨 끝에 들어갔어요)"
+  },
+  "resume": {
+    "message": "이어서 재생"
+  },
+  "playThis": {
+    "message": "이 곡 재생"
+  },
+  "groupPlayback": {
+    "message": "재생"
+  },
+  "soloName": {
+    "message": "한 탭만 재생"
+  },
+  "soloSub": {
+    "message": "새로 재생한 탭만 남기고 다른 탭을 멈춰요"
+  },
+  "groupAppearance": {
+    "message": "화면"
+  },
+  "appearanceLabel": {
+    "message": "화면 밝기"
+  },
+  "appearanceDark": {
+    "message": "어둡게"
+  },
+  "appearanceLight": {
+    "message": "밝게"
+  },
+  "appearanceSystem": {
+    "message": "시스템 설정"
+  },
+  "groupTheme": {
+    "message": "테마 색"
+  },
+  "themeOrange": {
+    "message": "주황"
+  },
+  "themeGreen": {
+    "message": "초록"
+  },
+  "themeBlue": {
+    "message": "파랑"
+  },
+  "themePurple": {
+    "message": "보라"
+  },
+  "themePink": {
+    "message": "분홍"
+  },
+  "themeTeal": {
+    "message": "청록"
+  },
+  "groupShortcuts": {
+    "message": "단축키"
+  },
+  "shortcutHelp": {
+    "message": "단축키 도움말"
+  },
+  "shortcutTip": {
+    "message": "'단축키 변경'을 누르면 Chrome의 단축키 설정 화면이 열려요\n범위를 '전역'으로 바꾸면 Chrome이 뒤에 있어도 동작해요\n기본 키는 4개까지만 정해져 있어 나머지는 직접 지정해요"
+  },
+  "editShortcuts": {
+    "message": "단축키 변경"
+  },
+  "notSet": {
+    "message": "설정 안 됨"
+  },
+  "badgeAll": {
+    "message": "전체"
+  },
+  "badgeOne": {
+    "message": "1곡"
+  },
+  "badgeOff": {
+    "message": "끔"
+  },
+  "badgeShuffle": {
+    "message": "랜덤"
+  },
+  "badgeNA": {
+    "message": "불가"
+  },
+  "saveOnYouTube": {
+    "message": "YouTube에서 저장"
+  },
+  "myPlaylistsExternal": {
+    "message": "YouTube에서 내 재생목록 열기"
+  },
+  "myPlaylistsHint": {
+    "message": "목록 조회·편집은 YouTube에서 진행합니다."
+  },
+  "privacyNotice": {
+    "message": "개인정보 안내"
+  }
+}

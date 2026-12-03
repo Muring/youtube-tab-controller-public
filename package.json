@@ -1,0 +1,13 @@
+{
+  "name": "youtube-tab-controller-public",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node dev/server.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "build": "python3 scripts/build.py"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

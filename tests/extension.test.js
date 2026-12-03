@@ -1,0 +1,34 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const path=require('node:path');
+const fs=require('node:fs');
+const os=require('node:os');
+const {execFileSync}=require('node:child_process');
+// Real extension runtime with a deterministic offline page; no signed-in user data.
+const fixture=`<!doctype html><title>Offline test - YouTube</title><ytd-watch-flexy video-id="one"><div id="movie_player"><video preload="auto" src="https://www.youtube.com/fixture.wav"></video><button class="ytp-next-button">Next</button></div><ytd-watch-metadata><h1>Offline test</h1><div id="owner"><ytd-channel-name><a id="text" href="/@Fixture">Fixture</a></ytd-channel-name></div></ytd-watch-metadata><ytd-playlist-panel-renderer><div id="title">Fixture list</div><ytd-playlist-panel-video-renderer><a id="wc-endpoint" href="/watch?v=one&list=PLfixture"><span id="video-title">First</span><span id="byline">Fixture</span></a></ytd-playlist-panel-video-renderer><ytd-playlist-panel-video-renderer><a id="wc-endpoint" href="/watch?v=two&list=PLfixture"><span id="video-title">Second</span><span id="byline">Fixture</span></a></ytd-playlist-panel-video-renderer></ytd-playlist-panel-renderer></ytd-watch-flexy>`;
+test('packaged extension: playback, seeking, playlist, solo play, no automatic resume',async t=>{
+ const root=path.resolve(__dirname,'..');execFileSync('python3',['scripts/build.py'],{cwd:root});
+ const folder=fs.mkdtempSync(path.join(os.tmpdir(),'public-pc-extension-'));execFileSync('python3',['-m','zipfile','-e',path.join(root,'dist/youtube-tab-controller-public-0.1.0.zip'),folder]);
+ const context=await chromium.launchPersistentContext('',{executablePath:process.env.CHROMIUM_PATH,headless:true,locale:'en-US',args:['--autoplay-policy=no-user-gesture-required','--mute-audio',`--disable-extensions-except=${folder}`,`--load-extension=${folder}`]});t.after(async()=>{await context.close();fs.rmSync(folder,{recursive:true,force:true});});
+ const wav=Buffer.alloc(44+8000*2*90);wav.write('RIFF',0);wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(8000,24);wav.writeUInt32LE(16000,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeUInt32LE(wav.length-44,40);
+ await context.route('https://www.youtube.com/**',r=>{if(!r.request().url().endsWith('/fixture.wav'))return r.fulfill({body:fixture,contentType:'text/html'});const range=r.request().headers().range;const match=range?.match(/bytes=(\d+)-(\d*)/);if(!match)return r.fulfill({body:wav,contentType:'audio/wav',headers:{'Accept-Ranges':'bytes'}});const start=Number(match[1]),end=match[2]?Math.min(Number(match[2]),wav.length-1):wav.length-1;return r.fulfill({status:206,body:wav.subarray(start,end+1),contentType:'audio/wav',headers:{'Accept-Ranges':'bytes','Content-Range':`bytes ${start}-${end}/${wav.length}`}});});await context.route('https://i.ytimg.com/**',r=>r.abort());
+ let [worker]=context.serviceWorkers();if(!worker)worker=await context.waitForEvent('serviceworker');const origin=`chrome-extension://${new URL(worker.url()).hostname}`;
+ const first=await context.newPage();await first.goto('https://www.youtube.com/watch?v=one&list=PLfixture');
+ const second=await context.newPage();await second.goto('https://www.youtube.com/watch?v=two');
+ await first.waitForFunction(()=>document.querySelector('video').readyState>=3);await second.waitForFunction(()=>document.querySelector('video').readyState>=3);
+ const popup=await context.newPage();const errors=[];popup.on('pageerror',e=>errors.push(e.message));await popup.goto(origin+'/popup.html');await popup.waitForSelector('.is-focus',{timeout:10000}).catch(async error=>{throw new Error(JSON.stringify({errors,text:await popup.locator('body').innerText(),tabs:await worker.evaluate(()=>chrome.tabs.query({url:'https://www.youtube.com/*'}))}));});
+ const send=async(action,extra={})=>worker.evaluate(async({action,extra})=>{const tabs=await chrome.tabs.query({url:'https://www.youtube.com/watch?v=one*'});return chrome.tabs.sendMessage(tabs[0].id,{action,...extra});},{action,extra});
+ assert.equal((await send('getState')).ready,true);
+ assert.equal((await send('getPlaylist')).items.length,2);
+ await send('play');await first.waitForFunction(()=>!document.querySelector('video').paused);
+ await send('pause');await first.waitForFunction(()=>document.querySelector('video').paused);
+ await new Promise(r=>setTimeout(r,500));assert.equal((await send('getState')).paused,true);
+ await send('seek',{to:45});await first.waitForFunction(()=>!document.querySelector('video').seeking);assert.equal((await send('getTime')).currentTime,45);
+ await send('skip',{seconds:10});await first.waitForFunction(()=>!document.querySelector('video').seeking);assert.equal((await send('getTime')).currentTime,55);
+ await send('cycleRepeat');assert.equal((await send('getState')).repeat,'all');
+ await send('toggleMute');assert.equal((await send('getState')).muted,true);
+ await send('play');await second.evaluate(()=>document.querySelector('video').play());await first.waitForFunction(()=>document.querySelector('video').paused);
+ const captured=await send('captureFrame').catch(()=>undefined);assert.equal(captured,undefined);
+ assert.deepEqual(errors,[]);
+});
