@@ -545,7 +545,7 @@ body.pl-open:not(.large) .is-focus .progress { margin-bottom:4px; }
 .save-meta > span { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .save-name-text { font-size:12px; line-height:1.4; }
 .save-sub { font-size:11px; color:var(--gray-300); }
-.save-sub.is-error { color:var(--danger-text-soft); }
+.save-sub.is-error { color:var(--danger-text-soft); white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; line-height:1.5; }
 .save-msg { padding:22px 16px; text-align:center; color:var(--gray-400); font-size:12px; line-height:1.6; }
 .save-msg .btn-extra { margin:12px auto 0; padding:0 14px; }
 .save-new { display:flex; gap:8px; padding:10px 16px; border-top:1px solid var(--gray-800); }
@@ -608,7 +608,9 @@ body.pl-open:not(.large) .is-focus .progress { margin-bottom:4px; }
 }
 .set-key kbd.is-empty { background:none; border-style:dashed; color:var(--gray-500); }
 /* 단축키가 많아도 스크롤 없이 바꿀 수 있게 제목 줄 오른쪽에 둔다 */
-.set-edit { height:24px; margin-left:auto; padding:0 10px; font-size:11px; font-weight:400; }
+.set-edit { height:24px; min-height:24px; margin-left:auto; padding:0 10px; font-size:11px; font-weight:400; line-height:1; }
+/* Center the visible glyphs, not only the font's line box. */
+.set-edit > span { transform:translateY(-1px); }
 
 /* 탭 우클릭 메뉴 */
 .ctx {
@@ -648,4 +650,27 @@ body.pl-open:not(.large) .is-focus .progress { margin-bottom:4px; }
 
 .public-link { margin: 8px 16px 16px; max-width:calc(100% - 32px); white-space:normal; height:auto; min-height:32px; }
 .pl-message { padding:16px; font-size:12px; color:var(--gray-300); line-height:1.6; }
-#privacyBtn { margin:12px 8px; }
+.settings a { color:var(--accent-text); text-decoration:underline; text-underline-offset:3px; }
+.settings a:hover { text-decoration-thickness:2px; }
+.settings a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+.account-box { margin:0 8px 12px; padding:12px; display:flex; flex-direction:column; gap:10px; border-radius:8px; background:var(--gray-860); font-size:12px; line-height:1.6; color:var(--gray-200); }
+.account-summary { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 12px; }
+.account-summary p { margin:0; }
+.account-summary .btn-extra { margin:0; min-height:32px; padding:6px 14px; }
+.account-summary .btn-extra, .settings .set-edit {
+  flex-shrink:0;
+  border:1px solid var(--gray-500); background:var(--gray-700); color:var(--gray-50);
+}
+.account-summary .btn-extra:hover:not(:disabled), .settings .set-edit:hover {
+  background:var(--gray-650); border-color:var(--gray-400);
+}
+.account-summary .btn-extra:focus-visible, .settings .set-edit:focus-visible {
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+.account-links { display:flex; flex-wrap:wrap; gap:12px; }
+.account-box [hidden] { display:none!important; }
+.account-write-notice { margin:0; padding:6px 16px; color:var(--gray-400); font-size:11px; line-height:1.5; flex:none; }
+.account-write-notice[hidden] { display:none; }
+.account-box .btn-extra { white-space:normal; height:auto; min-height:32px; }
+.load-more { margin:10px 16px; }

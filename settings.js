@@ -23,6 +23,8 @@ function patchSolo() {
 }
 
 function openSettings() {
+  closeSave(true);
+  updateAccountStatus();
   setBox.style.top = `${document.querySelector('.header').offsetHeight}px`;
   patchSolo();
   renderKeys();
@@ -195,7 +197,7 @@ document.addEventListener('contextmenu', (event) => {
   const posY = event.clientY || rect.top + rect.height / 2;
   openMenu(posX, posY, [
     { label: playing ? msg('actionPause') : msg('actionPlay'), run: async () => { if (await togglePlay(tab)) tick(); } },
-    ...(refs.videoId ? [{ label: msg('saveOnYouTube'), run: () => openSave(refs) }] : []), // links.js
+    ...(refs.videoId ? [{ label: msg('saveCurrent'), run: () => openSave(refs) }] : []), // links.js
     { label: msg('goToTab'), run: () => goToTab(tab) }, // common.js
     '-',
     { label: msg('closeTab'), danger: true, run: async () => {

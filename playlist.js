@@ -75,6 +75,8 @@ async function openPlaylist(tab, instant = false, pane = null) {
   const show = () => {
     if (plTab !== tab) return;
     setFocus(tab.id);
+    closeSave(true);
+    closeListView(true);
     plBox.hidden = false;
     syncLower();
     syncHeaderList();
@@ -88,7 +90,8 @@ async function openPlaylist(tab, instant = false, pane = null) {
 
 // 플레이어 아래의 현재 재생목록과 YouTube 연결 화면.
 function syncLower() {
-  document.body.classList.toggle('pl-open', !plBox.hidden);
+  document.body.classList.toggle('pl-open', !plBox.hidden || !saveBox.hidden || !listBox.hidden);
+  document.body.classList.toggle('save-open', !saveBox.hidden);
 }
 
 function showPlaylistMessage(text) {
@@ -155,6 +158,8 @@ function playlistRow(tab, item) {
     if (plTab === tab) markCurrent(item.id);
     focusedAt = Date.now();
     setFocus(tab.id);
+    closeSave(true);
+    closeListView(true);
     refreshSoon();
     await pauseOthers(tab.id);
   });

@@ -1,8 +1,10 @@
-# YouTube Tab Controller Public
+# Tab Controller for YouTube
 
-[English](README.en.md) · 0.1.0 공개 준비판
+[English](README.en.md) · 0.2.4 공개 테스트판
 
 기존 PC 위젯의 디자인과 재생 제어를 유지하는 별도 공개판입니다. YouTube·Google과 무관한 독립 프로젝트입니다.
+
+> 이 도구를 사용할 때 [YouTube 이용약관](https://www.youtube.com/t/terms)과 관련 법령을 지키는 책임은 사용자에게 있습니다. 소프트웨어는 보증 없이 제공되며, 제작자의 책임은 법이 허용하는 범위에서 제한됩니다. 아래 [안내 및 라이선스](#안내-및-라이선스)를 확인하세요.
 
 ## 유지한 기능
 
@@ -16,13 +18,15 @@
 
 - 휴대폰 연동·도우미 서버·APK는 포함하지 않습니다.
 - 자동 재개, 영상 장면 추출, 이미지 파일 저장과 다운로드 단축키를 제외했습니다.
-- 저장 버튼은 **YouTube에서 저장**으로 바뀌어 원래 영상 탭을 엽니다. 저장 동작은 YouTube에서 직접 선택합니다.
-- 내 재생목록은 YouTube 재생목록 페이지로, 채널 이름은 해당 YouTube 채널로 연결합니다. 채널 주소를 확인할 수 없으면 원래 영상 탭으로 이동합니다.
-- 비공개 API와 계정 인증 코드를 포함하지 않습니다. 공식 Data API 연동은 후속 범위입니다.
+- 설정의 Google 연결 후 내 재생목록 조회·곡 목록·저장 체크박스·비공개 목록 생성·곡 우클릭 삭제를 공식 YouTube Data API로 처리합니다. 계정 목록과 저장 화면은 기존 위젯 내부에 표시됩니다.
+- Google OAuth는 사용자가 연결 버튼을 누르면 Google 동의 화면을 통해 조회·편집 권한을 함께 요청합니다. 개인정보 안내와 약관은 설정의 링크에서 확인할 수 있습니다. 새 연결은 한 번의 승인으로 조회·저장·삭제·목록 생성을 사용할 수 있습니다. 기존 조회 전용 연결은 첫 편집 시 권한을 추가 요청합니다. 채널 이름은 계속 YouTube 채널 페이지로 연결합니다.
+- 계정 데이터는 실행 중 메모리에만 보관하며, 연결 해제 시 지우고 Google 권한 철회를 요청합니다. 나중에 볼 동영상·시청 기록은 지원하지 않습니다.
+- 최근 조회한 계정 재생목록과 영상 목록은 최대 1분 동안 재사용해 다시 열 때의 대기를 줄입니다. 목록을 수정하거나 계정 연결을 해제하면 조회 캐시를 지웁니다. YouTube에서 직접 수정한 내용은 캐시 만료 후 다시 조회할 때 반영됩니다.
+- OAuth 클라이언트 설정이 없는 소스 빌드는 PC 제어만 사용할 수 있습니다. [OAuth 설정 안내](OAUTH-SETUP.md)를 따라 구성한 빌드에서 계정 기능을 사용하세요. 비공개 API·로그인 쿠키는 사용하지 않습니다.
 
 ## 설치·미리보기·검증
 
-Chrome의 `chrome://extensions`에서 개발자 모드를 켜고 **압축해제된 확장 프로그램 로드**로 이 폴더를 선택합니다. 툴바 아이콘이나 `Alt+Shift+Y`로 엽니다. [개인정보 안내](PRIVACY.md)를 확인하세요.
+Chrome의 `chrome://extensions`에서 개발자 모드를 켜고 **압축해제된 확장 프로그램 로드**로 이 폴더를 선택합니다. 툴바 아이콘이나 `Alt+Shift+Y`로 엽니다. 계정 기능은 OAuth 설정을 주입한 ZIP을 풀어 로드해야 합니다. [개인정보 안내](https://muring.github.io/youtube-tab-controller-public/privacy.html)와 [이용약관](https://muring.github.io/youtube-tab-controller-public/terms.html)을 확인하세요.
 
 Node.js 20+, Python 3, Playwright Chromium이 필요합니다.
 
@@ -36,10 +40,21 @@ npm run dev
 
 미리보기: http://127.0.0.1:4188/?demo=1 (영어: `&lang=en`). **DEMO**는 가상 탭 화면이며 실제 탭을 제어하지 않습니다. 테스트 브라우저는 `CHROMIUM_PATH`로 지정할 수 있습니다.
 
-Playwright 검사에는 모의 Chrome API 화면과 실제로 로드한 확장 프로그램의 오프라인 YouTube 형태 페이지 검사가 포함됩니다. 실제 YouTube 페이지·광고 상태·네이티브 PiP는 수동 검증이 별도로 필요합니다. 빌드는 명시한 제품 파일만 dist ZIP으로 묶고 SHA-256 파일을 만듭니다. 개발 자료·개인용 이력·APK는 포함하지 않습니다.
+Playwright 검사에는 모의 Chrome API 화면과 실제로 로드한 확장 프로그램의 오프라인 YouTube 형태 페이지 검사가 포함됩니다. 실제 YouTube 페이지·광고 상태·네이티브 PiP는 수동 검증이 별도로 필요합니다. 기본 빌드는 `-unconfigured.zip`이며 OAuth 설정 빌드와 구분됩니다. 빌드는 명시한 제품 파일만 dist ZIP으로 묶고 SHA-256 파일을 만듭니다. 개발 자료·개인용 이력·APK는 포함하지 않습니다.
 
 ## 공개 상태
 
-[GitHub 공개 저장소](https://github.com/Muring/youtube-tab-controller-public)에서 소스를 제공합니다. Chrome 웹 스토어에는 제출하지 않았습니다. 자동 검사와 미리보기 검토를 진행했으며, 실제 YouTube·광고·네이티브 PiP 수동 검증은 남아 있습니다. 이 분리는 약관 준수나 스토어 승인을 보증하지 않습니다.
+[0.2.4 공개 테스트 릴리스](https://github.com/Muring/youtube-tab-controller-public/releases/tag/v0.2.4)를 제공합니다. Chrome 웹 스토어에는 제출하지 않았습니다. 자동 테스트 35개와 테스트 계정의 실제 Google 권한 승인을 확인했습니다. 실제 YouTube·광고·네이티브 PiP 전체 수동 검증은 남아 있습니다.
+
+계정 기능을 설정한 ZIP도 Google OAuth 테스트 사용자로 등록된 계정에서만 연결할 수 있습니다. 다른 사용자는 PC 재생 제어를 사용하거나 [자신의 OAuth 프로젝트를 설정](OAUTH-SETUP.md)해야 합니다. 이 공개는 Google 검증·스토어 승인이나 약관 준수를 보증하지 않습니다.
+
+[앱 소개](https://muring.github.io/youtube-tab-controller-public/) · [개인정보처리방침](https://muring.github.io/youtube-tab-controller-public/privacy.html) · [이용약관](https://muring.github.io/youtube-tab-controller-public/terms.html)
+
+## 안내 및 라이선스
+
+- Google 또는 YouTube가 제작·승인·후원하지 않은 비공식 도구입니다. YouTube는 Google LLC의 상표입니다.
+- YouTube 이용약관과 관련 법령을 준수하고, 본인에게 권한이 있는 계정·콘텐츠에 사용하는 책임은 사용자에게 있습니다.
+- 소프트웨어는 **있는 그대로(AS IS), 어떠한 보증도 없이** 제공됩니다. 관련 법이 허용하는 최대 범위에서 제작자와 저작권자는 사용 또는 사용 불가로 발생하는 청구·손해 등에 대해 책임을 지지 않습니다. 법률상 배제하거나 제한할 수 없는 책임까지 배제하는 것은 아닙니다.
+- [MIT 라이선스](LICENSE)에 따라 사용·수정·배포할 수 있으며, 저작권 표시와 라이선스 문구를 함께 유지해야 합니다.
 
 MIT 라이선스. 기존 프로젝트의 PC 코드와 디자인을 기반으로 공개 범위를 분리했습니다.

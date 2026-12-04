@@ -13,11 +13,34 @@
   const playlist={title:'늦은 밤의 플레이리스트',current:'demo1',mix:false,items:Array.from({length:12},(_,i)=>({id:`demo${i+1}`,title:i===0?'늦은 밤, 조용히 듣는 플레이리스트':`조용한 밤의 음악 ${i+1}`,byline:'Studio notes'}))};
   const calls=[],changes=event();
   const get=id=>{const tab=tabs.find(t=>t.id===id);if(!tab)throw Error('Missing tab');return tab;};
-  window.demo={calls,tabs,playlist,setTabs(value){tabs=value;this.tabs=tabs;}};
+  let apiConnected=false,writeGranted=false;
+  let accountLists=[{id:'PLdemo',title:'늦은 밤의 플레이리스트',privacy:'PRIVATE',saved:true},{id:'PLwork',title:'집중할 때 듣는 음악',privacy:'PUBLIC',saved:false}];
+  let accountItems=playlist.items.map((item,index)=>({...item,itemId:'item'+index}));
+  window.demo={calls,tabs,playlist,apiError:null,writeDenied:false,apiDelay:0,setTabs(value){tabs=value;this.tabs=tabs;}};
+  async function demoApi(op,args={}){
+    calls.push(['api',op,args]);
+    if(op==='status')return {configured:true,connected:apiConnected,writeGranted,revocationPending:false};
+    if(op==='connect'){if(demo.connectError)return {error:demo.connectError};apiConnected=true;writeGranted=!demo.legacyReadOnly;changes.emit({youtubeConnected:{oldValue:false,newValue:true}},'local');return {ok:true,configured:true,connected:true,writeGranted};}
+    if(op==='disconnect'){apiConnected=false;writeGranted=false;return {ok:true,connected:false,writeGranted};}
+    if(!apiConnected)return {error:'login'};
+    if(op==='authorizeWrite'){if(demo.writeDenied)return {error:'writeRequired'};writeGranted=true;return {ok:true,configured:true,connected:true,writeGranted};}
+    if(demo.apiError)return {error:demo.apiError};
+    if(['add','remove','create'].includes(op) && !writeGranted)return {error:'writeRequired'};
+    if(demo.apiDelay && ['list','browse'].includes(op))await new Promise(resolve=>setTimeout(resolve,demo.apiDelay));
+    if(op==='list')return {lists:structuredClone(accountLists),cont:null};
+    if(op==='browse')return {items:structuredClone(accountItems),cont:null};
+    if(op==='add'||op==='remove'){
+      const list=accountLists.find(l=>l.id===args.list);if(list)list.saved=op==='add';
+      if(args.itemId)accountItems=accountItems.filter(item=>item.itemId!==args.itemId);
+      return {ok:true};
+    }
+    if(op==='create'){const id='PLnew';accountLists.push({id,title:args.title,privacy:'PRIVATE',saved:true});return {ok:true,id,saved:true};}
+    return {error:'failed'};
+  }
   window.chrome={
     i18n:{getUILanguage:()=>lang,getMessage:(key,subs=[])=>key==='@@ui_locale'?lang:(messages[key]?.message||'').replace(/\$(\d)/g,(_,i)=>subs[i-1]||'')},
     commands:{getAll:async()=>[{name:'toggle-play',description:lang==='ko'?'재생 / 일시정지':'Play / pause',shortcut:'Alt+Shift+K'}]},
-    runtime:{getURL:name=>new URL(name,location.href).href,sendMessage:async message=>{calls.push(['runtime',message]);return {ok:true};}},
+    runtime:{getURL:name=>new URL(name,location.href).href,sendMessage:async message=>{if(message.action==='youtubeApi')return demoApi(message.op,message.args);calls.push(['runtime',message]);return {ok:true};}},
     storage:{onChanged:changes,local:{
       async get(keys){return Object.fromEntries((Array.isArray(keys)?keys:[keys]).map(key=>[key,data[key]]));},
       async set(value){const delta=Object.fromEntries(Object.entries(value).map(([k,v])=>[k,{oldValue:data[k],newValue:v}]));Object.assign(data,value);localStorage.setItem('pc-demo-settings',JSON.stringify(data));changes.emit(delta,'local');}

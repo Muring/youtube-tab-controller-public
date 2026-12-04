@@ -6,3 +6,5 @@ __pycache__/
 *.pem
 *.key
 *.keystore
+
+oauth.local.json

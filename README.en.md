@@ -1,8 +1,10 @@
-# YouTube Tab Controller Public
+# Tab Controller for YouTube
 
-[한국어](README.md) · 0.1.0 preview
+[한국어](README.md) · 0.2.4 public preview
 
 A separate public edition preserving the existing PC widget design and playback controls. Independent of YouTube and Google.
+
+> You are responsible for complying with the [YouTube Terms of Service](https://www.youtube.com/t/terms) and applicable law. The software is provided without warranty, with liability limited to the extent permitted by law. See [Disclaimer and license](#disclaimer-and-license).
 
 ## Retained features
 
@@ -10,7 +12,13 @@ Open video tabs, switch/close, play/pause, ±10 second seek, progress seeking, p
 
 ## Public-edition changes
 
-No phone integration, helper server or APK. Automatic resume, frame capture, image file downloads and the download shortcut are excluded. **Save on YouTube** focuses the original video so users can save it themselves on YouTube. Account playlists open YouTube's playlist page; channel names open the channel page, falling back to the original video tab when its channel URL is unavailable. No private API or account authentication code. Official Data API integration is deferred.
+No phone integration, helper server, APK, automatic resume, frame capture or image downloads. The restored in-widget account playlist browser, save checkboxes, private playlist creation and exact item deletion use the official YouTube Data API. Google authorization starts only from the Connect button, with permission granted on Google’s consent screen. Privacy and YouTube Terms links remain available in settings. Channel links still open YouTube.
+
+Account API data stays in memory; disconnect clears panels and requests Google token revocation. Watch Later and history are unsupported. Configure a Chrome extension OAuth client using [OAuth setup](OAUTH-SETUP.md), build with that local config and load the extracted ZIP. The source manifest is unconfigured. No private endpoints or login cookies.
+
+Initial Google connection requests access for both reading and editing in one consent flow. Existing read-only connections request an upgrade on their first edit; declining that upgrade preserves their read access. Google's edit permission is broader than playlists, although this app only uses it for playlist operations.
+
+Recent account playlists and their contents are reused for up to one minute to reduce reopening delays. Writes and account disconnection clear the read cache. Edits made directly on YouTube appear on the next read after cache expiry.
 
 ## Install, preview and test
 
@@ -26,10 +34,21 @@ npm run build
 npm run dev
 ```
 
-Preview: http://127.0.0.1:4188/?demo=1&lang=en. The **DEMO** uses simulated tabs and never controls actual browser tabs. Set `CHROMIUM_PATH` to reuse Chromium. Playwright tests cover mock UI and a genuinely loaded extension using offline YouTube-shaped fixtures. Live YouTube, ad behavior and native PiP require separate manual checks. Builds include only explicitly listed production files in dist, with SHA-256 checksums; no development files, private history or APKs.
+Preview: http://127.0.0.1:4188/?demo=1&lang=en. The **DEMO** uses simulated tabs and never controls actual browser tabs. Set `CHROMIUM_PATH` to reuse Chromium. Playwright tests cover mock UI and a genuinely loaded extension using offline YouTube-shaped fixtures. Live YouTube, ad behavior and native PiP require separate manual checks. Unconfigured builds use an `-unconfigured.zip` suffix. Builds include only explicitly listed production files in dist, with SHA-256 checksums; no development files, private history or APKs.
 
 ## Publication status
 
-Source is available in the [public GitHub repository](https://github.com/Muring/youtube-tab-controller-public). It has not been submitted to the Chrome Web Store. Automated tests and preview inspection are complete; live YouTube, ad behavior and native PiP still need manual verification. This separation does not guarantee policy compliance or store approval.
+The [0.2.4 public preview](https://github.com/Muring/youtube-tab-controller-public/releases/tag/v0.2.4) is available. It has not been submitted to the Chrome Web Store. All 35 automated tests passed, and the user confirmed live Google consent with a test account. Full manual coverage of live YouTube, ads and native PiP remains outstanding.
+
+Even the configured ZIP allows account connection only for registered Google OAuth test users. Other users can use PC playback controls or [configure their own OAuth project](OAUTH-SETUP.md). Publication does not imply Google verification, store approval or guaranteed policy compliance.
+
+[App website](https://muring.github.io/youtube-tab-controller-public/) · [Privacy Policy](https://muring.github.io/youtube-tab-controller-public/privacy.html) · [Terms of Use](https://muring.github.io/youtube-tab-controller-public/terms.html)
+
+## Disclaimer and license
+
+- This unofficial tool is not made, endorsed or sponsored by Google or YouTube. YouTube is a trademark of Google LLC.
+- Users are responsible for complying with YouTube's terms and applicable law, and for using only accounts and content they are authorized to access.
+- The software is provided **AS IS, without warranty of any kind**. To the maximum extent permitted by applicable law, the authors and copyright holders are not liable for claims or damages arising from use or inability to use the software. This does not exclude or limit liability that cannot legally be excluded or limited.
+- Use, modification and distribution are permitted under the [MIT license](LICENSE), with the copyright and license notices retained.
 
 MIT license. Based on the existing PC code and design with the public scope separated.

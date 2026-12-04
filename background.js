@@ -5,6 +5,20 @@
 // background.js가 놓쳐도 팝업을 열면 항상 복구된다.
 
 importScripts('i18n.js', 'themes.js'); // msg(문구), THEMES, themeOf, themeIconPaths
+importScripts('youtube-api.js');
+const youtubeApi = createYouTubeApi({identity:chrome.identity,storage:chrome.storage.local,manifest:chrome.runtime.getManifest(),fetch});
+chrome.runtime.onMessage.addListener((message,sender,reply) => {
+  if (message.action !== 'youtubeApi') return;
+  // YouTube content scripts must never turn this into a credentialed request proxy.
+  if (sender.id !== chrome.runtime.id || sender.url !== chrome.runtime.getURL('popup.html')) {
+    reply({error:'forbidden'}); return;
+  }
+  youtubeApi.dispatch(message.op,message.args).then(reply,()=>reply({error:'failed'}));
+  return true;
+});
+chrome.identity.onSignInChanged.addListener((_account,signedIn) => {
+  if (!signedIn) youtubeApi.invalidate();
+});
 
 const YT = 'https://www.youtube.com/*';
 

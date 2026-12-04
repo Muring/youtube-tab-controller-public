@@ -376,5 +376,119 @@
   },
   "privacyNotice": {
     "message": "Privacy notice"
+  },
+  "saveCurrent": {
+    "message": "Save this video to my playlists"
+  },
+  "saveClose": {
+    "message": "Close"
+  },
+  "saveToPlaylist": {
+    "message": "Save to playlist"
+  },
+  "newPlaylistPlaceholder": {
+    "message": "New playlist name (private)"
+  },
+  "newPlaylistName": {
+    "message": "New playlist name"
+  },
+  "create": {
+    "message": "Create"
+  },
+  "privacyPrivate": {
+    "message": "Private"
+  },
+  "privacyUnlisted": {
+    "message": "Unlisted"
+  },
+  "privacyPublic": {
+    "message": "Public"
+  },
+  "removeFromPlaylist": {
+    "message": "Remove from playlist"
+  },
+  "accountHeading": {
+    "message": "Google account"
+  },
+  "accountDescription": {
+    "message": "Google connection requests playlist reading and editing access together. Your Chrome account may differ from the YouTube tab account."
+  },
+  "accountConsent": {
+    "message": "I have read and agree to the privacy notice and YouTube Terms."
+  },
+  "youtubeTerms": {
+    "message": "YouTube Terms"
+  },
+  "accountConnect": {
+    "message": "Connect Google"
+  },
+  "accountDisconnect": {
+    "message": "Disconnect and revoke access"
+  },
+  "googlePermissions": {
+    "message": "Manage connections at Google"
+  },
+  "accountConnected": {
+    "message": "Google connected"
+  },
+  "accountDisconnected": {
+    "message": "Google disconnected"
+  },
+  "accountRequired": {
+    "message": "Connect Google in Settings to use your playlists."
+  },
+  "accountSetup": {
+    "message": "Google account access is not configured in this build. Install a configured build."
+  },
+  "accountScope": {
+    "message": "Playlist read access is required. Check your Google connection."
+  },
+  "accountQuota": {
+    "message": "YouTube API quota reached. Please try again later."
+  },
+  "accountApiDisabled": {
+    "message": "YouTube Data API is unavailable for this Google project."
+  },
+  "accountForbidden": {
+    "message": "This account cannot modify that playlist."
+  },
+  "accountNotFound": {
+    "message": "The playlist or video could not be found."
+  },
+  "accountNetwork": {
+    "message": "Could not connect. Check your network."
+  },
+  "accountUncertain": {
+    "message": "The result could not be confirmed. Reload the playlist before trying again."
+  },
+  "accountUnsupported": {
+    "message": "This playlist type is not supported by the official API. Open it on YouTube."
+  },
+  "accountRevokeFailed": {
+    "message": "App access is stopped, but Google revocation did not finish. Retry disconnecting or remove access at Google."
+  },
+  "accountFailed": {
+    "message": "Could not complete the request. Please try again."
+  },
+  "accountSettings": {
+    "message": "Account settings"
+  },
+  "accountRefresh": {
+    "message": "Reload"
+  },
+  "accountMore": {
+    "message": "Load more"
+  },
+  "accountCreated": {
+    "message": "Private playlist created and video saved."
+  },
+  "accountCreatedEmpty": {
+    "message": "Playlist created, but adding the video could not be confirmed. Check the playlist before saving again."
+  },
+  "accountWriteNotice": {
+    "message": "Existing read-only connections request an upgrade on their first edit. Google includes video and comment management in this scope; this app uses it only for playlists."
+  },
+  "accountWriteRequired": {
+    "message": "Edit access was not granted, so nothing was changed. You can still browse. Try again to authorize editing."
   }
 }

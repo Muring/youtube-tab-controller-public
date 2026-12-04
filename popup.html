@@ -32,8 +32,40 @@
     <div class="pl-items"></div>
     <div class="pl-items pl-mine" hidden></div>
   </div>
+  <div class="playlist chview" id="chview" role="region" data-i18n-aria="trackList" hidden>
+    <div class="pl-head">
+      <button class="btn pl-back" type="button" hidden></button>
+      <div class="pl-title"></div>
+      <div class="pl-count"></div>
+      <button class="btn pl-close" type="button"></button>
+    </div>
+    <p class="account-write-notice" data-i18n="accountWriteNotice"></p>
+    <div class="pl-items"></div>
+  </div>
+  <div class="save" id="save" role="region" data-i18n-aria="saveToPlaylist" hidden>
+    <div class="pl-head">
+      <div class="pl-title" data-i18n="saveToPlaylist"></div>
+      <div class="save-song"></div>
+      <button class="btn pl-close save-close" type="button"></button>
+    </div>
+    <p class="account-write-notice" data-i18n="accountWriteNotice"></p>
+    <div class="save-items pl-items"></div>
+    <form class="save-new">
+      <input class="save-name" type="text" maxlength="150" data-i18n-placeholder="newPlaylistPlaceholder" data-i18n-aria="newPlaylistName">
+      <button class="btn-extra save-make" type="submit" disabled><span data-i18n="create"></span></button>
+    </form>
+  </div>
   <div class="sheet settings" id="settings" role="dialog" data-i18n-aria="settings" hidden>
     <div class="set-items pl-items">
+      <div class="set-group" data-i18n="accountHeading"></div>
+      <div class="account-box">
+        <div class="account-summary">
+          <p id="accountStatus" role="status"></p>
+          <button class="btn-extra" id="accountConnect" type="button" data-i18n="accountConnect" disabled></button>
+          <button class="btn-extra" id="accountDisconnect" type="button" data-i18n="accountDisconnect" hidden></button>
+        </div>
+        <div class="account-links"><a href="privacy.html" target="_blank" data-i18n="privacyNotice"></a><a href="https://www.youtube.com/t/terms" target="_blank" rel="noreferrer" data-i18n="youtubeTerms"></a><a href="https://myaccount.google.com/connections" target="_blank" rel="noreferrer" data-i18n="googlePermissions"></a></div>
+      </div>
       <div class="set-group" data-i18n="groupPlayback"></div>
       <button class="set-row set-solo" type="button" role="switch">
         <span class="set-meta">
@@ -54,7 +86,6 @@
         <button class="btn-extra set-edit" type="button"><span data-i18n="editShortcuts"></span></button>
       </div>
       <div class="set-keys"></div>
-      <button class="btn-extra" id="privacyBtn" type="button" data-i18n="privacyNotice"></button>
     </div>
   </div>
   <div class="ctx" id="ctx" role="menu" hidden></div>
@@ -72,7 +103,8 @@
   <script src="popup.js"></script>
   <script src="zoom.js"></script>
   <script src="playlist.js"></script>
-  <script src="links.js"></script>
+  <script src="account.js"></script>
+  <script src="account-panels.js"></script>
   <script src="settings.js"></script>
   <script src="boot.js"></script>
 </body>

@@ -1,0 +1,45 @@
+# Google OAuth 설정 / Setup
+
+재생목록 기능에는 **YouTube Data API v3가 활성화된 Google Cloud 프로젝트**와 **Chrome 확장 프로그램 유형의 OAuth 클라이언트**가 필요합니다. API 키만으로는 내 계정 조회·쓰기를 할 수 없습니다. 웹 애플리케이션용 클라이언트나 클라이언트 시크릿을 넣지 마세요.
+
+전용 프로젝트를 사용하면 브랜딩과 게시 설정을 분리할 수 있습니다. 테스트에는 기존 프로젝트를 사용할 수도 있으며, 이때 기존 클라이언트와 공유 브랜딩 설정을 유지하세요.
+
+## 로컬 설정
+
+1. `python3 scripts/configure_oauth.py`를 실행합니다. `oauth.local.json`에 공개 키를 만들고 확장 ID를 출력합니다. 개인 키는 저장하지 않습니다. 이미 있으면 같은 ID를 유지합니다.
+2. Google Auth Platform에서 Chrome 확장 프로그램용 OAuth 클라이언트를 만들고 출력된 확장 ID를 등록합니다. 프로젝트의 YouTube Data API v3를 활성화합니다.
+3. 앱 이름·지원 연락처·개인정보 안내·도메인·동의 화면과 `https://www.googleapis.com/auth/youtube.readonly`, `https://www.googleapis.com/auth/youtube.force-ssl` 범위를 설정합니다. 빌드의 기본 범위는 조회·편집을 지원하는 force-ssl이며 최초 연결에서 요청합니다. readonly는 기존 조회 전용 연결의 호환성을 위해 유지합니다. 테스트 상태면 사용할 Google 계정을 테스트 사용자로 등록합니다. 불특정 사용자에게 배포하기 전 OAuth 검증 요건을 확인합니다. 다른 앱의 동의 화면을 임의로 바꾸지 마세요.
+4. `python3 scripts/configure_oauth.py --client-id '<Chrome OAuth client ID>' --project-id '<project ID>'`로 로컬 파일을 설정합니다. 공개 저장소에는 이 파일을 커밋하지 않습니다.
+5. `npm run build -- --oauth-config oauth.local.json`을 실행합니다. 만들어진 ZIP을 새 폴더에 풀고 Chrome에서 그 폴더를 로드합니다. 루트 소스 폴더의 manifest에는 OAuth 클라이언트 ID가 없으므로 루트 폴더를 직접 로드하면 계정 기능은 미설정으로 표시됩니다.
+6. 설정에서 개인정보 안내·YouTube 약관을 확인하고 **Google 연결**을 누릅니다. 영상 탭에 로그인한 계정과 Chrome이 연결하는 계정이 다를 수 있으므로 Google 동의 화면의 계정을 확인합니다.
+
+`npm run build`만 실행하면 `-unconfigured.zip`이 만들어집니다. 이는 PC 제어와 미설정 화면을 검증하는 용도이며, Google 연결이 설정된 배포본으로 안내하면 안 됩니다. 설정 파일은 ZIP에 들어가지 않지만, 구성된 빌드의 manifest에는 정상 동작에 필요한 공개 OAuth client ID와 확장 공개 키가 포함됩니다. client ID는 비밀번호가 아니며 client secret·접근 토큰·갱신 토큰은 배포하지 않습니다.
+
+Chrome 웹 스토어 업로드 시 스토어가 부여한 확장 ID/공개 키와 OAuth 등록 ID를 맞춰야 합니다. 기존 설치의 ID를 바꾸면 별도 확장 프로그램으로 취급됩니다. 여기의 로컬 테스트 ID를 스토어 ID와 같다고 가정하지 마세요.
+
+## 검증
+
+테스트용 재생목록으로만 실제 확인합니다: 목록 조회 → 영상 저장 → 목록에서 정확한 항목 삭제 → 비공개 목록 생성 → 연결 해제. 앱의 연결 해제가 Google 권한 철회 실패로 표시되면 네트워크를 복구한 뒤 다시 해제하거나 [Google 연결 관리](https://myaccount.google.com/connections)에서 제거하세요. 일반 재생목록을 지원하며 시청 기록·나중에 볼 동영상 같은 특수 목록은 공식 API에서 지원하지 않습니다.
+
+공식 API로 바꾼 것은 접근 경로의 개선이며 앱 전체의 약관 준수나 OAuth/스토어 승인을 보장하지 않습니다. 나머지 DOM 기반 PC 제어와 현재 목록 처리도 공개 심사 전에 검토해야 합니다.
+
+## English
+
+Enable YouTube Data API v3 in a Google Cloud project and create an OAuth client of type **Chrome extension**. A dedicated project separates branding and publishing settings; an existing project can be used for testing while preserving its existing clients and shared branding. An API key or web-app client secret is not a substitute for user authorization.
+
+Run `python3 scripts/configure_oauth.py` to generate a local public key and display the extension ID. Register that ID with the Chrome OAuth client, configure the consent screen/privacy policy/support contact and both `youtube.readonly` and `youtube.force-ssl` scopes, and add test users when the app is in testing. The manifest defaults to force-ssl for both reads and writes, requested at initial connection. Keep readonly for compatibility with existing read-only connections. Check OAuth verification requirements before distributing to general users.
+
+The public site is generated from `PRIVACY.md`, `TERMS.md` and `scripts/build_site.py` into `docs/`; bundled legal pages use the same sources. Preview it locally before publishing GitHub Pages from `main` / `docs`. Only register live, reviewed URLs in Cloud branding. An extension update does not grant new Google permissions. Existing read-only connections request an upgrade on their first edit, or the user can disconnect and reconnect.
+
+Set the client using `python3 scripts/configure_oauth.py --client-id '<client ID>' --project-id '<project ID>'`, then build with `npm run build -- --oauth-config oauth.local.json`. Extract the ZIP and load that folder in Chrome. The source manifest has no OAuth client ID. Builds without configuration carry an `-unconfigured` suffix and must not be presented as account-ready releases.
+
+The ignored local config is never packaged. Configured manifests contain the public client ID and public extension key; no client secret or access/refresh token is distributed. Match your Web Store extension ID/key to the OAuth client before store distribution. Changing IDs creates a separate extension installation.
+
+Use a disposable playlist to verify real reads, writes, exact item deletion, private playlist creation and revocation. Revocation failures are shown explicitly; retry or remove access at Google's connections page. Watch Later and watch history are unsupported. Official API access does not certify the whole application's policies or store approval.
+
+## Official references
+
+- https://developer.chrome.com/docs/extensions/how-to/integrate/oauth
+- https://developer.chrome.com/docs/extensions/reference/api/identity
+- https://developers.google.com/youtube/terms/developer-policies
+- https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert

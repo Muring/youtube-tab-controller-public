@@ -2,14 +2,17 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "default_locale": "en",
-  "version": "0.1.0",
+  "version": "0.2.4",
   "description": "__MSG_extDesc__",
   "permissions": [
     "scripting",
-    "storage"
+    "storage",
+    "identity"
   ],
   "host_permissions": [
-    "https://www.youtube.com/*"
+    "https://www.youtube.com/*",
+    "https://www.googleapis.com/*",
+    "https://oauth2.googleapis.com/*"
   ],
   "icons": {
     "16": "icons/theme-orange-16.png",

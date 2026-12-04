@@ -157,7 +157,8 @@ function patchCard(refs, state) {
 
 // 헤더의 재생목록 버튼은 펼친 탭(재생 중이거나 마지막으로 재생한 탭)의 목록을 연다
 function syncHeaderList() {
-  if (typeof syncSaveBtn === 'function') syncSaveBtn(); // links.js
+  if (typeof syncSaveBtn === 'function') syncSaveBtn();
+  if (typeof syncListView === 'function') syncListView(); // links.js
   syncPipBtn();
   const refs = registry.get(focusId)?.refs;
   headerList.hidden = !refs;
@@ -445,6 +446,7 @@ const modeBtn = document.getElementById('modeBtn');
 const headerList = document.getElementById('listBtn');
 headerList.innerHTML = IC.list;
 headerList.addEventListener('click', () => {
+  if (saving && plTab) { closeSave(); return; }
   // 저장 화면 밑에 재생목록이 열려 있었으면 저장 화면만 닫아 재생목록을 다시 보여준다
   closeSettings(); // settings.js
   const refs = registry.get(focusId)?.refs;

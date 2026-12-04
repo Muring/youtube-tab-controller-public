@@ -7,6 +7,8 @@ const ESCAPE_LAYERS = [
   { isOpen: () => !ctx.hidden,      close: () => { const card = ctxFor; closeMenu(); card?.focus?.(); } },
   { isOpen: () => !zoom.hidden,     close: () => closeZoom() },
   { isOpen: () => !setBox.hidden,   close: () => closeSettings() },
+  { isOpen: () => !!saving, close: () => closeSave() },
+  { isOpen: () => !!listTab, close: () => closeListView() },
   { isOpen: () => !plBox.hidden,    close: () => closePlaylist() },
 ];
 document.addEventListener('keydown', (event) => {

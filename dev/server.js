@@ -14,7 +14,7 @@ function createServer() {
         const messages=JSON.parse(await fs.readFile(path.join(root,`_locales/${lang}/messages.json`),'utf8'));
         res.writeHead(200,{'Content-Type':types['.js']});res.end(`window.DEMO_CONFIG=${JSON.stringify({lang,messages})};`);return;
       }
-      if (!['popup.html','popup.css','popup.js','common.js','i18n.js','boot.js','playlist.js','links.js','settings.js','zoom.js','themes.js','icons.js','privacy.html','dev/demo.js','dev/art.js','dev/thumb.svg'].includes(name) && !/^icons\/theme-[a-z]+-(16|32|48|128)\.png$/.test(name)) {
+      if (!['popup.html','popup.css','popup.js','common.js','i18n.js','boot.js','playlist.js','account.js','account-panels.js','settings.js','zoom.js','themes.js','icons.js','privacy.html','terms.html','docs/index.html','docs/privacy.html','docs/terms.html','dev/demo.js','dev/art.js','dev/thumb.svg'].includes(name) && !/^icons\/theme-[a-z]+-(16|32|48|128)\.png$/.test(name)) {
         res.writeHead(404);res.end('Not found');return;
       }
       let data = await fs.readFile(path.join(root,name));
