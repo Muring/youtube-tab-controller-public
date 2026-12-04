@@ -24,7 +24,11 @@ Recent account playlists and their contents are reused for up to one minute to r
 
 Download and extract the [public release ZIP](https://github.com/Muring/youtube-tab-controller-public/releases/tag/v0.2.5). Enable Developer mode at `chrome://extensions`, choose **Load unpacked** and select the extracted folder. Open using the toolbar icon or `Alt+Shift+Y`. Playback controls work immediately; Google account connection is unconfigured. For account features, download the source and follow [oauth.example.json](oauth.example.json) and [OAuth setup](OAUTH-SETUP.md) using your own Google Cloud project. Read [Privacy](PRIVACY.md).
 
-Requires Node.js 20+, Python 3 and Playwright Chromium.
+Installing the public ZIP does not require Node.js, Python or development tools. Download **Assets → `youtube-tab-controller-public-0.2.5.zip`**; **Source code (zip)** is for development or personal OAuth setup. Select the folder directly containing `manifest.json`, and keep that folder after installation. Reload existing YouTube tabs if they are not detected after installation.
+
+### Source development and preview
+
+The commands below are only for developing or testing the source. Requires Node.js 20+, Python 3 and Playwright Chromium.
 
 ```sh
 npm ci

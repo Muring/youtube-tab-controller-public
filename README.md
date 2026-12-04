@@ -28,7 +28,11 @@
 
 [공개 릴리스](https://github.com/Muring/youtube-tab-controller-public/releases/tag/v0.2.5)의 ZIP을 풀고, Chrome의 `chrome://extensions`에서 개발자 모드를 켠 뒤 **압축해제된 확장 프로그램 로드**로 해당 폴더를 선택합니다. 툴바 아이콘이나 `Alt+Shift+Y`로 엽니다. 이 ZIP에는 Google 연결 설정이 없으며, 계정 기능을 쓰려면 소스를 내려받아 [oauth.example.json](oauth.example.json)과 [OAuth 설정 안내](OAUTH-SETUP.md)에 따라 본인의 프로젝트로 빌드해야 합니다. [개인정보 안내](https://muring.github.io/youtube-tab-controller-public/privacy.html)와 [이용약관](https://muring.github.io/youtube-tab-controller-public/terms.html)을 확인하세요.
 
-Node.js 20+, Python 3, Playwright Chromium이 필요합니다.
+일반 ZIP 설치에는 Node.js·Python·개발 도구가 필요하지 않습니다. 릴리스의 **Assets → `youtube-tab-controller-public-0.2.5.zip`**을 받으세요. **Source code (zip)**은 개발·개인 OAuth 설정용 소스입니다. Chrome에서 선택할 폴더 바로 안에 `manifest.json`이 있어야 합니다. 설치 폴더는 이후에도 삭제하지 마세요. 설치 전에 열어 둔 YouTube 탭이 인식되지 않으면 해당 탭을 새로고침하세요.
+
+### 소스 개발·미리보기
+
+아래 명령은 소스를 개발하거나 테스트할 때만 사용합니다. Node.js 20+, Python 3, Playwright Chromium이 필요합니다.
 
 ```sh
 npm ci
