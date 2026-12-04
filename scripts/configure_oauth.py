@@ -25,9 +25,11 @@ def main():
     if target.exists():
         data = json.loads(target.read_text())
     else:
+        data = {'extension_key':'','client_id':'','project_id':''}
+    if not data.get('extension_key'):
         private = subprocess.run(['openssl','genpkey','-algorithm','RSA','-pkeyopt','rsa_keygen_bits:2048'],capture_output=True,check=True).stdout
         public = subprocess.run(['openssl','pkey','-pubout','-outform','DER'],input=private,capture_output=True,check=True).stdout
-        data = {'extension_key':base64.b64encode(public).decode(),'client_id':'','project_id':''}
+        data['extension_key'] = base64.b64encode(public).decode()
     if args.client_id:
         if not re.fullmatch(r'\d+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com',args.client_id):
             parser.error('Expected a Chrome extension OAuth client ID; never a client secret')

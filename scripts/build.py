@@ -12,6 +12,8 @@ def build(oauth_config=None, output_dir=None):
     from build_site import build as build_site
     build_site()
     manifest = json.loads((ROOT / 'manifest.json').read_text())
+    if 'oauth2' in manifest or 'key' in manifest:
+        raise ValueError('Keep OAuth identity out of the source manifest; use --oauth-config for a local configured build')
     if manifest['permissions'] != ['scripting', 'storage', 'identity'] or manifest['host_permissions'] != ['https://www.youtube.com/*', 'https://www.googleapis.com/*', 'https://oauth2.googleapis.com/*']:
         raise ValueError('Permission scope changed; review before packaging')
     if any(key in manifest for key in ('content_scripts', 'externally_connectable', 'web_accessible_resources', 'optional_permissions', 'optional_host_permissions')):
@@ -29,7 +31,7 @@ def build(oauth_config=None, output_dir=None):
     files += [f'icons/theme-{color}-{size}.png' for color in ('orange', 'green', 'blue', 'purple', 'pink', 'teal') for size in (16, 32, 48, 128)]
     out = Path(output_dir) if output_dir else ROOT / 'dist'
     out.mkdir(exist_ok=True)
-    suffix = '' if oauth_config else '-unconfigured'
+    suffix = '-configured' if oauth_config else ''
     archive = out / f'youtube-tab-controller-public-{manifest["version"]}{suffix}.zip'
     with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
         for name in files:

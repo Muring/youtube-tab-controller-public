@@ -4,7 +4,11 @@
 
 전용 프로젝트를 사용하면 브랜딩과 게시 설정을 분리할 수 있습니다. 테스트에는 기존 프로젝트를 사용할 수도 있으며, 이때 기존 클라이언트와 공유 브랜딩 설정을 유지하세요.
 
-## 로컬 설정
+## 공개 ZIP과 로컬 설정
+
+공개 ZIP은 제작자의 OAuth 설정이 없는 PC 제어용 배포본입니다. 계정 기능을 사용하려면 공개 저장소 소스를 내려받고 아래 절차를 진행하세요. ZIP 안의 manifest를 제작자의 값으로 수정하지 않습니다. Node.js 20+, Python 3, OpenSSL이 필요합니다.
+
+`oauth.example.json`은 값이 모두 비어 있는 예제입니다. 이를 `oauth.local.json`으로 복사한 뒤 스크립트를 실행하거나, 복사 없이 스크립트부터 실행해도 됩니다. 스크립트는 각 사용자의 확장 공개 키를 새로 만들고, 이미 생성된 키는 유지합니다. 로컬 설정 파일은 Git에서 제외됩니다.
 
 1. `python3 scripts/configure_oauth.py`를 실행합니다. `oauth.local.json`에 공개 키를 만들고 확장 ID를 출력합니다. 개인 키는 저장하지 않습니다. 이미 있으면 같은 ID를 유지합니다.
 2. Google Auth Platform에서 Chrome 확장 프로그램용 OAuth 클라이언트를 만들고 출력된 확장 ID를 등록합니다. 프로젝트의 YouTube Data API v3를 활성화합니다.
@@ -13,7 +17,7 @@
 5. `npm run build -- --oauth-config oauth.local.json`을 실행합니다. 만들어진 ZIP을 새 폴더에 풀고 Chrome에서 그 폴더를 로드합니다. 루트 소스 폴더의 manifest에는 OAuth 클라이언트 ID가 없으므로 루트 폴더를 직접 로드하면 계정 기능은 미설정으로 표시됩니다.
 6. 설정에서 개인정보 안내·YouTube 약관을 확인하고 **Google 연결**을 누릅니다. 영상 탭에 로그인한 계정과 Chrome이 연결하는 계정이 다를 수 있으므로 Google 동의 화면의 계정을 확인합니다.
 
-`npm run build`만 실행하면 `-unconfigured.zip`이 만들어집니다. 이는 PC 제어와 미설정 화면을 검증하는 용도이며, Google 연결이 설정된 배포본으로 안내하면 안 됩니다. 설정 파일은 ZIP에 들어가지 않지만, 구성된 빌드의 manifest에는 정상 동작에 필요한 공개 OAuth client ID와 확장 공개 키가 포함됩니다. client ID는 비밀번호가 아니며 client secret·접근 토큰·갱신 토큰은 배포하지 않습니다.
+`npm run build`는 로컬 설정 파일이 존재해도 읽지 않고 OAuth 설정 없는 공개 ZIP을 만듭니다. `npm run build -- --oauth-config oauth.local.json`으로만 개인 설정을 넣을 수 있으며, 파일명은 `youtube-tab-controller-public-버전-configured.zip`입니다. 이 개인 빌드는 공개 릴리스에 업로드하지 않습니다. 설정 파일은 ZIP에 들어가지 않지만, 구성된 빌드의 manifest에는 정상 동작에 필요한 공개 OAuth client ID와 확장 공개 키가 포함됩니다. client ID는 비밀번호가 아니며 client secret·접근 토큰·갱신 토큰은 배포하지 않습니다.
 
 Chrome 웹 스토어 업로드 시 스토어가 부여한 확장 ID/공개 키와 OAuth 등록 ID를 맞춰야 합니다. 기존 설치의 ID를 바꾸면 별도 확장 프로그램으로 취급됩니다. 여기의 로컬 테스트 ID를 스토어 ID와 같다고 가정하지 마세요.
 
@@ -25,13 +29,15 @@ Chrome 웹 스토어 업로드 시 스토어가 부여한 확장 ID/공개 키�
 
 ## English
 
-Enable YouTube Data API v3 in a Google Cloud project and create an OAuth client of type **Chrome extension**. A dedicated project separates branding and publishing settings; an existing project can be used for testing while preserving its existing clients and shared branding. An API key or web-app client secret is not a substitute for user authorization.
+The public ZIP is ready for PC playback controls but contains no maintainer OAuth configuration. Download the repository source for account setup. Requires Node.js 20+, Python 3 and OpenSSL. Optionally copy the empty `oauth.example.json` to `oauth.local.json` before running the setup script; the script generates a new extension public key when empty and preserves it on later runs. Never commit the local configuration.
+
+Enable YouTube Data API v3 in your own Google Cloud project and create an OAuth client of type **Chrome extension**. A dedicated project separates branding and publishing settings; an existing project can be used for testing while preserving its existing clients and shared branding. An API key or web-app client secret is not a substitute for user authorization.
 
 Run `python3 scripts/configure_oauth.py` to generate a local public key and display the extension ID. Register that ID with the Chrome OAuth client, configure the consent screen/privacy policy/support contact and both `youtube.readonly` and `youtube.force-ssl` scopes, and add test users when the app is in testing. The manifest defaults to force-ssl for both reads and writes, requested at initial connection. Keep readonly for compatibility with existing read-only connections. Check OAuth verification requirements before distributing to general users.
 
 The public site is generated from `PRIVACY.md`, `TERMS.md` and `scripts/build_site.py` into `docs/`; bundled legal pages use the same sources. Preview it locally before publishing GitHub Pages from `main` / `docs`. Only register live, reviewed URLs in Cloud branding. An extension update does not grant new Google permissions. Existing read-only connections request an upgrade on their first edit, or the user can disconnect and reconnect.
 
-Set the client using `python3 scripts/configure_oauth.py --client-id '<client ID>' --project-id '<project ID>'`, then build with `npm run build -- --oauth-config oauth.local.json`. Extract the ZIP and load that folder in Chrome. The source manifest has no OAuth client ID. Builds without configuration carry an `-unconfigured` suffix and must not be presented as account-ready releases.
+Set the client using `python3 scripts/configure_oauth.py --client-id '<client ID>' --project-id '<project ID>'`, then build with `npm run build -- --oauth-config oauth.local.json`. Extract the ZIP and load that folder in Chrome. The source manifest has no OAuth client ID. The default build ignores any local configuration and produces the public ZIP without OAuth identity. Only an explicit `--oauth-config` build includes your settings; it uses a `-configured.zip` suffix and stays local.
 
 The ignored local config is never packaged. Configured manifests contain the public client ID and public extension key; no client secret or access/refresh token is distributed. Match your Web Store extension ID/key to the OAuth client before store distribution. Changing IDs creates a separate extension installation.
 

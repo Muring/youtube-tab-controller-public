@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.5 — public preview · 2026-12-04
+
+- Exclude the maintainer’s OAuth client ID and public extension key from public archives; default builds never auto-load local settings.
+- Add an empty `oauth.example.json` and per-user setup instructions. Explicit personal builds use `-configured.zip` and stay local.
+- Replace the configured 0.2.4 release asset with an unconfigured archive.
+
 ## 0.2.4 — public preview · 2026-12-04
 
 - Request reading and editing access together on initial connection; retain on-demand upgrades for existing read-only accounts.

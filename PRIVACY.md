@@ -1,6 +1,6 @@
 # 개인정보 안내 / Privacy
 
-0.2.4 · 2026-12-04
+0.2.5 · 2026-12-04
 
 Tab Controller for YouTube는 YouTube·Google과 무관한 독립적인 PC 탭 컨트롤러입니다.
 
